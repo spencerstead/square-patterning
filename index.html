@@ -1,0 +1,126 @@
+<!doctype html><html lang=en>
+<head>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Field Studio — Total Rewards</title>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<header>
+<svg width="37" height="38" viewBox="0 0 37 38" id="mark">
+</svg>
+<div>
+<small>WorldatWork</small>
+<strong>Total Rewards</strong>
+</div>
+<span>Field Studio</span>
+<button class=push id=saved data-i=heart>Saved <b id=count>0</b>
+</button>
+<button class=dark id=exportBtn data-i=download>Export</button>
+</header>
+<main>
+<article>
+<div class=line>
+<div class=row>
+<h1 id=title>
+</h1>
+<span class=mono id=number>
+</span>
+</div>
+<div class=row>
+<button class=icon id=prev title="Previous variation" data-i=left>
+</button>
+<button class=icon id=next title="Next variation" data-i=right>
+</button>
+<button class=icon id=save title="Save design" data-i=heart>
+</button>
+</div>
+</div>
+<div class=stage>
+<canvas id=art>
+</canvas>
+</div>
+<footer class=mono>
+<span id=stats>
+</span>
+<span class=push>Seed <input id=seed type=number min=1 max=999999>
+</span>
+<button class=bare id=rotate title="Turn 90 degrees" data-i=rotate>
+</button>
+<button class=bare id=expand title="Full screen" data-i=expand>
+</button>
+</footer>
+<div class="line gallery">
+<h2>Pattern bank</h2>
+<button class=bare id=browse>View all 72 ↗</button>
+</div>
+<div class=strip id=strip>
+</div>
+</article>
+<aside>
+<div class=line>
+<h2>Composition</h2>
+<button class=bare id=reset data-i=reset>Reset</button>
+</div>
+<label for=family>Pattern</label>
+<select id=family>
+</select>
+<label for=ratio>Canvas</label>
+<select id=ratio>
+<option>16:9 · Landscape</option>
+<option>1:1 · Square</option>
+<option>4:5 · Portrait</option>
+<option>9:16 · Story</option>
+<option>3:1 · Banner</option>
+</select>
+<div id=ranges>
+</div>
+<hr>
+<div class=line>
+<h2>Color</h2><span id=combo class=mono></span>
+<button class=bare id=swap data-i=swap>Swap</button>
+</div>
+<div class=row id=pal style="margin:15px 0 21px">
+</div>
+<div class=line>
+<button hidden id=remix class=bare data-i=shuffle>Remix colors</button>
+<div class=row id=inkRow>
+<input type=color id=ink aria-label=Squares>
+<input class=hex id=inkHex aria-label="Square hex">
+</div>
+<div class=row>
+<input type=color id=bg aria-label=Background>
+<input class=hex id=bgHex aria-label="Background hex">
+</div>
+</div>
+<button class="wide dark" id=shuffle data-i=shuffle>New variation</button>
+</aside>
+</main>
+<dialog id=bank>
+<div class=line>
+<h2 id=heading>
+</h2>
+<button class=bare onclick="this.closest('dialog').close()">Close ✕</button>
+</div>
+<div id=grid>
+</div>
+</dialog>
+<dialog id=exporter>
+<div class=line>
+<h2>Export artwork</h2>
+<button class=bare onclick="this.closest('dialog').close()">Close ✕</button>
+</div>
+<label for=format>File type</label>
+<select id=format>
+<option>SVG · Editable squares</option>
+<option>PNG · 3840 px long edge</option>
+<option>ZIP · 72 SVGs in current colors and ratio</option>
+<option>ZIP · All saved SVGs</option>
+</select>
+<label class=check>
+<input type=checkbox id=clearBg>Transparent background</label>
+<button class="dark wide" id=download>Download</button>
+</dialog>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
