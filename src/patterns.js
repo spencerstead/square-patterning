@@ -1,4 +1,5 @@
-import { colors, squareColor } from "./colors.js";
+import { community } from "./community.js";
+import { colors, markColor } from "./colors.js";
 const names = [
 	"Current",
 	"Hourglass",
@@ -11,9 +12,11 @@ const names = [
 	"Rise",
 	"Lens",
 	"Echo",
-	"Summit"
+	"Summit", "Dialogue", "Gathering", "Exchange", "Neighbors", "Chorus", "Kinship"
 ];
+export const bankSize = names.length * 6;
 const base = {
+  shape: "dot",
 	f: 0,
 	seed: 1,
 	ratio: 0,
@@ -54,6 +57,7 @@ function field(s) {
 		P.push([+(x - m / 2).toFixed(2), +(y - m / 2).toFixed(2)]);
 	}
 	let F = s.f;
+  if (F >= 12) community({ w,h,d,m,k,p,q,l,F,put }); else
 	if ([
 		2,
 		5,
@@ -135,18 +139,19 @@ function svg(s, alpha = false) {
   const { W, H, P, m } = field(s);
   const multi = Array.isArray(s.ink);
   const background = alpha ? "" : `<path fill="${s.bg}" d="M0 0H${W}V${H}H0Z"/>`;
-  const squares = P.map(([x,y], i) => {
-    const fill = multi ? ` fill="${squareColor(s,i)}"` : "";
+  const marks = P.map(([x,y], i) => {
+    const fill = multi ? ` fill="${markColor(s,i)}"` : "";
+    if (s.shape !== "square") return `<circle cx="${+(x+m/2).toFixed(2)}" cy="${+(y+m/2).toFixed(2)}" r="${m/2}"${fill}/>`;
     return `<rect x="${x}" y="${y}" width="${m}" height="${m}"${fill}/>`;
   }).join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${background}${multi ? "<g>" : `<g fill="${s.ink}">`}${squares}</g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${background}${multi ? "<g>" : `<g fill="${s.ink}">`}${marks}</g></svg>`;
 }
 function preset(i) {
-	let j = Math.floor(i / 12);
+	let j = Math.floor(i / names.length), f = i % names.length;
 	return {
 		...base,
-		f: i % 12,
-		seed: j ? j * 67 + i : 1,
+		f,
+		seed: j ? j * 79 + f : 1,
 		phase: [
 			42,
 			14,
@@ -179,7 +184,7 @@ function preset(i) {
 			60,
 			79
 		][j],
-		size: [
+		size: f >= 12 ? [17,15,18,14,18,16][j] : [
 			12,
 			10,
 			14,

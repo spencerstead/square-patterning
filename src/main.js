@@ -1,5 +1,5 @@
-import { squareColor } from "./colors.js";
-import { names, colors, base, field, svg, preset } from "./patterns.js";
+import { markColor } from "./colors.js";
+import { names, colors, bankSize, base, field, svg, preset } from "./patterns.js";
 import { zip } from "./archive.js";
 const $ = (id) => document.getElementById(id), paths = {
 	heart: "M12 21 3 12C-3 4 7 0 12 7 17 0 27 4 21 12Z",
@@ -13,10 +13,9 @@ const $ = (id) => document.getElementById(id), paths = {
 	shuffle: "M2 6H5C11 6 13 18 18 18H22L18 14M18 22L22 18M2 18H5Q7 18 9 15M15 8Q16 6 19 6H22L18 2M18 10L22 6"
 };
 document.querySelectorAll("[data-i]").forEach((b) => b.insertAdjacentHTML("afterbegin", "<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"><path d=\"" + paths[b.dataset.i] + "\"/></svg>"));
-for (let i = 0; i < 7; i++) for (let j = 0; j < 7; j++) if (Math.abs(j - 3) <= Math.abs(i - 3) + 1) $("mark").innerHTML += "<rect fill=\"#258FFF\" x=\"" + 5.4 * j + "\" y=\"" + (1 + i * 5.4) + "\" width=\"4\" height=\"4\"/>";
-let s = { ...base }, saved = [];
+let s = preset(12), saved = [];
 try {
-	saved = JSON.parse(localStorage.trfields || "[]");
+	saved = JSON.parse(localStorage.trfields || "[]").map(o => ({shape:"square", ...o}));
 } catch {}
 let ranges = [
 	[
@@ -27,7 +26,7 @@ let ranges = [
 	],
 	[
 		"size",
-		"Square size",
+		"Mark size",
 		5,
 		18
 	],
@@ -56,8 +55,13 @@ function paint(c, o, width, alpha = false) {
 		ctx.fillRect(0, 0, W, H);
 	}
 	P.forEach(([x,y], i) => {
-    ctx.fillStyle = squareColor(o,i);
-    ctx.fillRect(x,y,m,m);
+    ctx.fillStyle = markColor(o,i);
+    if(o.shape === "square") ctx.fillRect(x,y,m,m);
+    else {
+      ctx.beginPath();
+      ctx.arc(x+m/2,y+m/2,m/2,0,Math.PI*2);
+      ctx.fill();
+    }
   });
 	return P.length;
 }
@@ -94,7 +98,12 @@ $("remix").onclick = () => {
   draw();
 };
 let last = "", idx = () => saved.findIndex((o) => JSON.stringify(s) === JSON.stringify(o));
+for(const shape of ["dot","square"]) $(shape).onclick = () => {
+  s.shape = shape;
+  draw();
+};
 function draw() {
+  for(const shape of ["dot","square"]) $(shape).setAttribute("aria-pressed",String(shape===s.shape));
 	$("title").textContent = names[s.f];
 	$("number").textContent = "/ " + String(s.f + 1).padStart(2, "0");
 	$("family").selectedIndex = s.f;
@@ -113,7 +122,7 @@ function draw() {
 		$(id).value = s[id];
 		$(id + "Hex").value = s[id].toUpperCase();
 	}
-	$("stats").textContent = paint($("art"), s, 2560).toLocaleString() + " squares  ·  " + $("ratio").value.split(" ")[0];
+	$("stats").textContent = paint($("art"), s, 2560).toLocaleString() + (s.shape==="square"?" squares  ·  ":" dots  ·  ") + $("ratio").value.split(" ")[0];
 	$("save").firstChild.style.fill = idx() < 0 ? "none" : "#202020";
 	$("count").textContent = saved.length;
 	const selected = colors.findIndex(([bg,ink]) =>
@@ -123,12 +132,12 @@ function draw() {
     b.classList.toggle("active", selected === i);
     b.setAttribute("aria-pressed", String(selected === i));
   });
-  let start = s.f < 6 ? 0 : 6, key = JSON.stringify([s.bg,s.ink,s.mix,start]);
+  let start = Math.floor(s.f/6)*6, key = JSON.stringify([s.bg,s.ink,s.mix,s.shape,start]);
   if (last !== key) {
 		last = key;
 		$("strip").replaceChildren(...Array.from({ length: 6 }, (_, i) => tile({
 			...preset(i + start),
-			ink: s.ink, mix: s.mix,
+			ink: s.ink, mix: s.mix, shape: s.shape,
 			bg: s.bg
 		})));
 	}
@@ -176,7 +185,7 @@ $("rotate").onclick = () => {
 	draw();
 };
 $("reset").onclick = () => {
-	s = preset(s.f);
+	s = {...preset(s.f), shape:s.shape};
 	draw();
 };
 $("expand").onclick = () => $("art").requestFullscreen();
@@ -190,10 +199,10 @@ $("save").onclick = () => {
 	draw();
 };
 function all() {
-	return Array.from({ length: 72 }, (_, i) => ({
+	return Array.from({ length: bankSize }, (_, i) => ({
 		...preset(i),
 		bg: s.bg,
-		ink: s.ink, mix: s.mix,
+		ink: s.ink, mix: s.mix, shape: s.shape,
 		ratio: s.ratio
 	}));
 }
@@ -223,7 +232,7 @@ $("download").onclick = async () => {
 		paint(c, s, 3840, alpha);
 		blob = await new Promise((r) => c.toBlob(r));
 	} else blob = f ? zip(f === 2 ? all() : saved, alpha) : new Blob([svg(s, alpha)], { type: "image/svg+xml" });
-	a.download = f > 1 ? "TR-Fields.zip" : "TR-" + names[s.f] + "-" + s.seed + (f ? ".png" : ".svg");
+	a.download = f > 1 ? "Community-Dot.zip" : "Community-Dot-" + names[s.f] + "-" + s.seed + (f ? ".png" : ".svg");
 	a.href = URL.createObjectURL(blob);
 	a.click();
 	setTimeout(() => URL.revokeObjectURL(a.href), 3e4);

@@ -2,18 +2,14 @@
 <head>
 <meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1">
-<title>Field Studio — Total Rewards</title>
+<title>Community Dot — WorldatWork</title>
+<link rel="icon" href="/waw-header-logo.svg">
 <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
 <header>
-<svg width="37" height="38" viewBox="0 0 37 38" id="mark">
-</svg>
-<div>
-<small>WorldatWork</small>
-<strong>Total Rewards</strong>
-</div>
-<span>Field Studio</span>
+<img src="/waw-header-logo.svg" id="mark" alt="WorldatWork" width="48" height="37">
+<strong>Community Dot</strong>
 <button class=push id=saved data-i=heart>Saved <b id=count>0</b>
 </button>
 <button class=dark id=exportBtn data-i=download>Export</button>
@@ -52,7 +48,7 @@
 </footer>
 <div class="line gallery">
 <h2>Pattern bank</h2>
-<button class=bare id=browse>View all 72 ↗</button>
+<button class=bare id=browse>View all 108 ↗</button>
 </div>
 <div class=strip id=strip>
 </div>
@@ -61,6 +57,10 @@
 <div class=line>
 <h2>Composition</h2>
 <button class=bare id=reset data-i=reset>Reset</button>
+</div>
+<div class="shape" role="group" aria-label="Mark shape">
+<button id="dot" aria-pressed="true"><i></i>Dots</button>
+<button id="square" aria-pressed="false"><i></i>Squares</button>
 </div>
 <label for=family>Pattern</label>
 <select id=family>
@@ -85,8 +85,8 @@
 <div class=line>
 <button hidden id=remix class=bare data-i=shuffle>Remix colors</button>
 <div class=row id=inkRow>
-<input type=color id=ink aria-label=Squares>
-<input class=hex id=inkHex aria-label="Square hex">
+<input type=color id=ink aria-label=Foreground>
+<input class=hex id=inkHex aria-label="Foreground hex">
 </div>
 <div class=row>
 <input type=color id=bg aria-label=Background>
@@ -112,9 +112,9 @@
 </div>
 <label for=format>File type</label>
 <select id=format>
-<option>SVG · Editable squares</option>
+<option>SVG · Editable shapes</option>
 <option>PNG · 3840 px long edge</option>
-<option>ZIP · 72 SVGs in current colors and ratio</option>
+<option>ZIP · 108 SVGs in current colors and ratio</option>
 <option>ZIP · All saved SVGs</option>
 </select>
 <label class=check>

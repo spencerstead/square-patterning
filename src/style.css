@@ -320,3 +320,15 @@ h1 {
 .palette.active { outline:2px solid #001847; outline-offset:1px }
 .palette:hover { transform:translateY(-2px) }
 #combo { margin-right:auto }
+header strong { color:#001847 }
+.shape {display:flex; background:#edf2f8; border-radius:9px; padding:3px; margin-top:16px}
+.shape button {flex:1;background:transparent;border:none;color:#455470;height:34px}
+.shape button[aria-pressed=true] {background:white;color:#001847;box-shadow:0 1px 4px #00184720}
+.shape i {display:block; width:11px;height:11px;background:currentColor}
+#dot i {border-radius:50%}
+@media(max-width:480px){
+  #mark {width:32px;height:auto}
+  header strong {font-size:16px;letter-spacing:-.6px}
+  header button {font-size:12px;padding:0 6px;gap:4px}
+  #saved svg, #exportBtn svg {display:none}
+}
